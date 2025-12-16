@@ -11,12 +11,14 @@ import Task from "./components/task";
 import { useState } from "react";
 
 export default function App() {
-  const [task, setTask] = useState();
+  const [task, setTask] = useState("");
   const [taskItems, setTaskItem] = useState([]);
 
   const addTask = () => {
-    setTaskItem([...taskItems, task]);
-    setTask("");
+    if (!task == "") {
+      setTaskItem([...taskItems, task]);
+      setTask("");
+    }
   };
 
   const completeTask = (index) => {
@@ -31,9 +33,11 @@ export default function App() {
         <View styles={styles.items}>
           {taskItems.map((item, index) => {
             return (
-              <TouchableOpacity key={index} onPress={() => completeTask(index)}>
-                <Task text={item} />
-              </TouchableOpacity>
+              <Task
+                key={index}
+                text={item}
+                onPress={() => completeTask(index)}
+              />
             );
           })}
         </View>
