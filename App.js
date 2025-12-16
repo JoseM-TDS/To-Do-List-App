@@ -8,24 +8,47 @@ import {
   KeyboardAvoidingView,
 } from "react-native";
 import Task from "./components/task";
+import { useState } from "react";
 
 export default function App() {
+  const [task, setTask] = useState();
+  const [taskItems, setTaskItem] = useState([]);
+
+  const addTask = () => {
+    setTaskItem([...taskItems, task]);
+    setTask("");
+  };
+
+  const completeTask = (index) => {
+    let tasks = [...taskItems];
+    tasks.splice(index, 1);
+    setTaskItem(tasks);
+  };
   return (
     <View style={styles.container}>
       <View style={styles.wrapper}>
         <Text style={styles.title}>List of Items To-Do!</Text>
         <View styles={styles.items}>
-          <Task text={"Task #1"} />
-          <Task text={"Task #2"} />
-          <Task text={"Task #3"} />
+          {taskItems.map((item, index) => {
+            return (
+              <TouchableOpacity key={index} onPress={() => completeTask(index)}>
+                <Task text={item} />
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </View>
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={styles.writeWrapper}
       >
-        <TextInput style={styles.input} placeholder="Write a task" />
-        <TouchableOpacity>
+        <TextInput
+          style={styles.input}
+          placeholder="Write a task"
+          onChangeText={(text) => setTask(text)}
+          value={task}
+        />
+        <TouchableOpacity onPress={() => addTask()}>
           <View style={styles.addWrapper}>
             <Text style={styles.addText}>+</Text>
           </View>
