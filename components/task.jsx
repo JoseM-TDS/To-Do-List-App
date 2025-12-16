@@ -1,14 +1,25 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
+import { Ionicons } from "@expo/vector-icons"
+import { useState } from 'react'
 
 const Task = (props) => {
+    const [complete, setComplete] = useState(null)
+
+    const toggleCompleted = () => {
+        setComplete((prev) => !prev)
+    }
+
     return (
         <View style={styles.item}>
             <View style={styles.left}>
-                <TouchableOpacity style={styles.box}></TouchableOpacity>
+                <TouchableOpacity style={styles.checkbox} onPress={toggleCompleted}>
+                    <Ionicons name={complete ? "checkbox-outline" : "checkbox"} size={24} />
+                </TouchableOpacity>
                 <Text style={styles.itemText}>{props.text}</Text>
             </View>
-            <View style={styles.circle}>
-            </View>
+            <TouchableOpacity style={styles.trash} onPress={props.onPress}>
+                <Ionicons name="trash" size={24} color={"#CC0000"} />
+            </TouchableOpacity>
         </View>
     )
 }
@@ -28,23 +39,14 @@ const styles = StyleSheet.create({
         alignItems: "center",
         flexWrap: "wrap",
     },
-    box: {
-        width: 24,
-        height: 24,
-        backgroundColor: "#55BCF6",
-        opacity: 0.4,
-        borderRadius: 5,
+    checkbox: {
         marginRight: 15,
     },
     itemText: {
         maxWidth: "80%"
     },
-    circle: {
-        width: 12,
-        height: 12,
-        borderColor: "#55BCF6",
-        borderWidth: 2,
-        borderRadius: 5,
+    trash: {
+        justifyContent: "center",
     }
 })
 
